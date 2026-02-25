@@ -9,6 +9,7 @@
             <connections>
                 <outlet property="appCopyright" destination="rfT-bT-B7g" id="9uI-a1-vwK"/>
                 <outlet property="appName" destination="APf-vF-1w0" id="N4r-kg-BHK"/>
+                <outlet property="appRepository" destination="soF-wq-5hG" id="NEW-OUTLET-ID"/>
                 <outlet property="appVersion" destination="LTk-GB-fgJ" id="41k-wk-DtW"/>
                 <outlet property="window" destination="F0z-JX-Cv5" id="gIp-Ho-8D9"/>
             </connections>
@@ -49,26 +50,26 @@
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rfT-bT-B7g">
-                        <rect key="frame" x="112" y="82" width="330" height="17"/>
+                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="soF-wq-5hG">
+                        <rect key="frame" x="112" y="70" width="330" height="30"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Copyright" id="Cmu-CQ-3V9">
-                            <font key="font" metaFont="system"/>
-                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <buttonCell key="cell" type="bevel" title="https://github.com/nathandale/shuttle" bezelStyle="rounded" alignment="left" imageScaling="proportionallyDown" inset="2" id="uUM-88-32s">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system" size="12"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="btnHomepage:" target="-2" id="btn-homepage-action"/>
+                        </connections>
+                    </button>
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="forkAttribution">
+                        <rect key="frame" x="112" y="45" width="330" height="17"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Fork by Nathan Dale" id="fork-cell">
+                            <font key="font" metaFont="system" size="10"/>
+                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="soF-wq-5hG">
-                        <rect key="frame" x="108" y="46" width="199" height="32"/>
-                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <buttonCell key="cell" type="push" title="Homepage" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="uUM-88-32s">
-                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="system"/>
-                        </buttonCell>
-                        <connections>
-                            <action selector="btnHomepage:" target="-2" id="ZGb-bg-pCR"/>
-                        </connections>
-                    </button>
                 </subviews>
             </view>
             <connections>

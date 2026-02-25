@@ -6,6 +6,8 @@
 #import <Cocoa/Cocoa.h>
 #import "LaunchAtLoginController.h"
 
+@class ServerManagerWindowController;
+
 @interface AppDelegate : NSObject <NSApplicationDelegate, NSMenuDelegate>{
     IBOutlet NSMenu *menu;
     IBOutlet NSArrayController *arrayController;
@@ -45,8 +47,31 @@
     NSMutableArray* ignoreKeywords;
     
     LaunchAtLoginController *launchAtLoginController;
-    
+
+    // LAN SSH scanner
+    NSMenu *lanSubMenu;
+    NSMutableArray *lanHosts;      // array of {ip, hostname} dicts from port-22 scan
+    NSMutableArray *bonjourHosts;  // array of {hostname, ip} dicts from mDNS/_ssh._tcp.
+    NSNetServiceBrowser *sshBrowser;
+    NSDate *lastLanScan;
+    BOOL isLanScanning;
+
+    // Address book (new schema)
+    NSMutableArray *servers;
+    NSMutableArray *categories;
+    ServerManagerWindowController *managerWindowController;
+
 }
+
+// Public accessors for ServerManagerWindowController
+- (NSMutableArray *)servers;
+- (NSMutableArray *)categories;
+- (NSString *)configFilePath;
+- (void)loadMenu;
+- (IBAction)showManager:(id)sender;
+
+// Returns array of {name, identifier, bundleID} dicts for installed terminal apps
+- (NSArray<NSDictionary *> *)installedTerminals;
 
 - (void)menuWillOpen:(NSMenu *)menu;
 

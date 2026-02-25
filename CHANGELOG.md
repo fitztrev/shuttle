@@ -4,16 +4,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-- The ability to open multiple, or same command(s) off one menu item. https://github.com/fitztrev/shuttle/issues/236
-- The ability to add a second json.config file 
-- The ability to add ```[---]``` in the name of a command to add a line seperator 
-- Adding a new apple script which will allow running commands in the background with screen
-- @philippetev Changes to iTerm applescripts to fix issues with settings in iTerm's Preferences/General
-- French translations by @anivon
-- @anivon localize Error parsing config message is JSON is invalid 
-- @blackadmin version typos in about window. 
-- @ChrisMoriarty add the ability to set the terminal window position and size
+## [1.4.3] - 2026-02-24
+### Changed
+- **About Window**: Added "Fork by Nathan Dale" attribution as requested.
+
+## [1.4.2] - 2026-02-24
+### Fixed
+- **Terminal Multiple Windows**: Robust fix for terminals like Ghostty where subsequent connection requests previously did nothing. Now uses `NSAppleScript` to call the terminal binary with `+open`, correctly triggering new windows in existing instances.
+- **Privacy**: Bypasses "App Management" privacy prompts by delegating execution to the system script runner.
+- **About Window**: Removed copyright labels entirely and made the GitHub repository link a larger, more accessible clickable button.
+
+## [1.4.1] - 2026-02-24
+### Fixed
+- **Terminal Multiple Windows**: Fixed a bug where subsequent connection requests failed to open new windows in terminals like Ghostty. Now uses `/usr/bin/open` to correctly handle IPC/instance communication.
+- **Copyright Attribution**: Removed "Nathan Dale" from the copyright as requested; reverted to original author Trevor Fitzgerald.
+- **About Window**: Made the GitHub repository link clickable.
+
+## [1.4.0] - 2026-02-24
+### Added
+- **Major Rewrite**: Rebuilt for modern macOS (12+) as a Universal Binary (arm64 + x86_64).
+- **SSH Manager**: New native split-view window to manage servers and categories without editing JSON manually.
+- **LAN Scanner**: Subnet scanner (GCD-based) and Bonjour/mDNS discovery for local SSH hosts.
+- **Modern Terminal Support**: Native support for Ghostty, Alacritty, kitty, Warp, Rio, and Hyper.
+- **Improved Terminal Launching**: 
+  - Fixed "App Management" privacy prompts by using `NSAppleScript` instead of `osascript` sub-processes.
+  - Improved grouping in the Dock for Ghostty and other third-party terminals using `NSWorkspace`.
+- **Per-Server Settings**: Ability to override the terminal and specify an initial directory on a per-host basis.
+
+### Changed
+- Migrated configuration to a flat `servers` + `categories` JSON structure for easier management.
+- Updated "About" window with new repository links and attribution.
 
 ## [1.2.9] - 2016-10-18
 ### Added
