@@ -463,6 +463,22 @@
     }
 }
 
+// Determines whether a shuttle entry should be treated as a URL (e.g. vnc://, ssh://,
+// http://) versus a shell command to run in Terminal/iTerm. A real URL never contains
+// unescaped whitespace, so that's a more reliable signal than scheme alone: NSURL's
+// parser has become considerably more lenient over time (and its exact behavior is
+// gated on the SDK the binary is linked against), so plain shell commands like
+// "ssh user@host" can now parse into a non-nil NSURL on current macOS/Xcode even
+// though they never did in 2016. Checking for whitespace first avoids misrouting
+// commands to -openURL: while still preserving legitimate scheme-based entries.
+- (NSURL *) urlForEntry:(NSString *)entry {
+    if ([entry rangeOfCharacterFromSet:[NSCharacterSet whitespaceCharacterSet]].location != NSNotFound) {
+        return nil;
+    }
+    NSURL *url = [NSURL URLWithString:entry];
+    return url.scheme.length ? url : nil;
+}
+
 - (void) openHost:(NSMenuItem *) sender {
     //NSLog(@"sender: %@", sender);
     //NSLog(@"Command: %@",[sender representedObject]);
@@ -558,7 +574,7 @@
     NSURL *url;
     if ( ![terminalWindow isEqualToString:@"virtual"] ) {
         passParameters = @[escapedObject, terminalTheme, terminalTitle];
-        url = [NSURL URLWithString:escapedObject];
+        url = [self urlForEntry:escapedObject];
     }
     else {
         passParameters = @[escapedObject, terminalTitle];
@@ -700,7 +716,11 @@
             [containerEvent setParamDescriptor:arguments forKeyword:keyDirectObject];
         }
         //Execute the event
-        [appleScript executeAppleEvent:containerEvent error:nil];
+        NSDictionary *executionError = nil;
+        [appleScript executeAppleEvent:containerEvent error:&executionError];
+        if (executionError) {
+            NSLog(@"Shuttle AppleScript execution error for %@: %@", scriptPath, executionError);
+        }
     }
 }
 
